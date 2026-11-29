@@ -52,7 +52,6 @@ description: >-
 - [证据规则](references/evidence-rules.md)：判断某种材料能证明什么、怎么处理数字与贡献。
 - [STAR 模板](references/star-template.md)：投递简历、项目档案与面试稿的写法。
 - [来源地图模板](references/sources-map-template.md)：首次建图或路径迁移时使用。
-- [示例地图](assets/sources-map.example.md)：虚构填写示范。
+- [示例地图](references/sources-map.example.md)：虚构填写示范。
 - [合成样例](references/examples.md)：证据怎样约束表述。
 - [只读发现助手](scripts/discover_sources.py)：可选的本地入口定位，不依赖它也可执行采集流程。
-- [本地证据 MCP](mcp/README.md)：可选的受控取材服务，与本 skill 独立使用。

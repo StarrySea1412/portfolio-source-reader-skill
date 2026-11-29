@@ -13,7 +13,7 @@ from urllib.parse import unquote, urlsplit
 
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
-RUNTIME_ITEMS = ("SKILL.md", "LICENSE", "references", "assets", "scripts")
+RUNTIME_ITEMS = ("SKILL.md", "LICENSE", "references", "scripts")
 
 
 def find_bash() -> str | None:

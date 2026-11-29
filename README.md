@@ -40,7 +40,7 @@ Linux 或 Git Bash 下，已有源码副本时，也可从任意工作目录运�
 
 简历模式先核对工作和项目归属，把和目标岗位相关的技术栈放到容易找到的位置，再用 STAR 写清业务问题、本人动作和结果。AI 项目与有据可查的常规后端、前端或业务交付一起纳入选材。数字附样本和验证环境，正式任职缺口单独提示。
 
-有地图就沿入口采集；没有地图先从已授权目录发现信息，只询问影响定位或表述的缺口。需要长期维护时，再用 [地图模板](references/sources-map-template.md) 保存实际入口。[虚构示例地图](assets/sources-map.example.md) 展示填法。真实地图留在受控位置；本仓库忽略根目录的 `SOURCES.md` 仅防误提交，不是访问控制。
+有地图就沿入口采集；没有地图先从已授权目录发现信息，只询问影响定位或表述的缺口。需要长期维护时，再用 [地图模板](references/sources-map-template.md) 保存实际入口。[虚构示例地图](references/sources-map.example.md) 展示填法。真实地图留在受控位置；本仓库忽略根目录的 `SOURCES.md` 仅防误提交，不是访问控制。
 
 可选的只读发现助手需要 Python 3.10+，只依赖标准库；git 可用时会补充本地仓库元数据：
 
@@ -70,7 +70,7 @@ python scripts/discover_sources.py --root <多个项目的父目录> --scan-chil
 - [SKILL.md](SKILL.md)：agent 入口与采集流程。
 - [证据规则](references/evidence-rules.md)：材料强度、数字口径、责任与冲突处理。
 - [STAR 模板](references/star-template.md)：三种交付格式及证据卡。
-- [地图模板](references/sources-map-template.md) 与 [示例地图](assets/sources-map.example.md)：首次建图和迁移入口。
+- [地图模板](references/sources-map-template.md) 与 [示例地图](references/sources-map.example.md)：首次建图和迁移入口。
 - [示例](references/examples.md)：有证据的表述与缺口处理。
 - [发现助手](scripts/discover_sources.py)：可选的本地只读定位。
 

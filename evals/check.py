@@ -58,7 +58,7 @@ def prepare(case, destination):
             skill = work / "skill"
             skill.mkdir()
             shutil.copy2(ROOT.parent / "SKILL.md", skill / "SKILL.md")
-            for folder in ("references", "assets"):
+            for folder in ("references", "scripts"):
                 shutil.copytree(ROOT.parent / folder, skill / folder)
             instruction = "使用 `skill/SKILL.md` 作为本轮技能。\n\n" + instruction
         (work / "prompt.md").write_text(instruction, encoding="utf-8")

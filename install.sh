@@ -26,13 +26,13 @@ installation_required_files=(
   SKILL.md LICENSE
   references/sources-map-template.md references/star-template.md
   references/evidence-rules.md references/examples.md
-  assets/sources-map.example.md scripts/discover_sources.py
+  references/sources-map.example.md scripts/discover_sources.py
 )
 for installation_resource in "${installation_required_files[@]}"; do
   [[ -f "$installation_package_dir/$installation_resource" ]] ||
     fail_installation "包内缺少 $installation_resource"
 done
-for installation_resource in references assets scripts; do
+for installation_resource in references scripts; do
   [[ -d "$installation_package_dir/$installation_resource" ]] ||
     fail_installation "包内缺少目录 $installation_resource"
 done
@@ -66,7 +66,7 @@ trap cleanup_installation_stage EXIT
 
 installation_stage_is_safe || fail_installation '临时目录不在指定 skills 根目录内'
 cp -R -- "$installation_package_dir/SKILL.md" "$installation_package_dir/LICENSE" \
-  "$installation_package_dir/references" "$installation_package_dir/assets" \
+  "$installation_package_dir/references" \
   "$installation_package_dir/scripts" "$installation_stage_dir/"
 
 [[ ! -e "$installation_target_dir" && ! -L "$installation_target_dir" ]] ||
