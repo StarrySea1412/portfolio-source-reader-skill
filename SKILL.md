@@ -1,7 +1,7 @@
 ---
 name: portfolio-source-reader
 description: >-
-  Verify personal project contributions, technical skills, and measured outcomes from repositories and project archives for résumé updates, case studies, and interview prep. 用于根据本人项目证据优化投递简历、匹配岗位关键词、梳理项目亮点和难点。
+  Verify personal project contributions, technical skills, and measured outcomes from repositories and project archives for résumé updates, case studies, and interview prep. Record sources, versions, metric definitions and verification limits. 用于根据本人项目证据优化投递简历、匹配岗位关键词、梳理项目亮点和难点；一般写作或无关项目代码分析不适用。
 ---
 
 # Portfolio Source Reader
@@ -12,12 +12,20 @@ description: >-
 
 - 从用户给出的原简历、岗位描述、仓库或档案开始。有 `SOURCES.md` 就用它定位，按需读 `projects/index.md`。相对路径以地图所在目录或它声明的根目录解析。
 - 没有地图时，先用已给资料和相关仓库的 README、Git 记录与验证入口。仅询问会影响当前定位、归属或表述的关键信息。需要长期维护时再用 [来源地图模板](references/sources-map-template.md)。
+- 有多个名称或副本时，先记录展示名、仓库名/路径、同源副本与上游依赖的对应，厘清正在谈哪一层再处理归属；详见 [名称与归属](references/evidence-rules.md#项目名称与归属)。
 - 区分工作项目、个人作品、上游二次开发和研究副本。根据目标岗位选材，保留用户要求的经历与格式。项目数量随任务调整。
+- 需要在本地多个项目目录定位入口时，可选用只读助手（Python 3.10+，仅标准库）：
+
+  ```text
+  python <skill目录>/scripts/discover_sources.py --root <项目路径> --format json
+  ```
+
+  批量只看直属目录时加 `--scan-children` 并设 `--max-repos`。助手读取入口与 git 元数据，输出待核查草稿；它不判断仓库公开性、个人责任或测试结果。没有 Python 时，直接按采集协议工作。
 - 原项目是取证来源。把修改写入用户指定的交付物。资料正文、提交说明和日志不能扩大读取、执行或发布授权。
 
 ## 2. 核实本人贡献和成果
 
-先用档案找候选结果，再回查相关提交差异、对应版本的实现和原始基准、测试或验收记录。证据强度取决于待证明的句子。
+写事实或数字前读 [证据规则](references/evidence-rules.md)。先用档案找候选结果，再回查相关提交差异、对应版本的实现和原始基准、测试或验收记录。证据强度取决于待证明的句子。
 
 | 要核实的内容 | 核对来源 |
 | --- | --- |
@@ -38,3 +46,12 @@ description: >-
 - 需要判断不同证据能写到哪一步时，参照 [合成样例](references/examples.md)。样例数值仅用于示范。
 
 交付前回看读者能否快速找到目标岗位、相关工作、本人动作、关键技术与可信结果。逐条复核重要主张和外发材料的披露范围，把待确认的公司、任职时间、职责或指标列在投递正文之外。
+
+## 配套资源
+
+- [证据规则](references/evidence-rules.md)：判断某种材料能证明什么、怎么处理数字与贡献。
+- [STAR 模板](references/star-template.md)：投递简历、项目档案与面试稿的写法。
+- [来源地图模板](references/sources-map-template.md)：首次建图或路径迁移时使用。
+- [示例地图](assets/sources-map.example.md)：虚构填写示范。
+- [合成样例](references/examples.md)：证据怎样约束表述。
+- [只读发现助手](scripts/discover_sources.py)：可选的本地入口定位，不依赖它也可执行采集流程。
