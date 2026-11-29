@@ -40,7 +40,7 @@ Linux 或 Git Bash 下，已有源码副本时，也可从任意工作目录运�
 
 简历模式先核对工作和项目归属，把和目标岗位相关的技术栈放到容易找到的位置，再用 STAR 写清业务问题、本人动作和结果。AI 项目与有据可查的常规后端、前端或业务交付一起纳入选材。数字附样本和验证环境，正式任职缺口单独提示。
 
-有地图就沿入口采集；没有地图先从已授权目录发现信息，只询问影响定位或表述的缺口。需要长期维护时，再用 [地图模板](references/sources-map-template.md) 保存实际入口。[虚构示例地图](assets/sources-map.example.md) 展示填法。
+有地图就沿入口采集；没有地图先从已授权目录发现信息，只询问影响定位或表述的缺口。需要长期维护时，再用 [地图模板](references/sources-map-template.md) 保存实际入口。[虚构示例地图](assets/sources-map.example.md) 展示填法。真实地图留在受控位置；本仓库忽略根目录的 `SOURCES.md` 仅防误提交，不是访问控制。
 
 可选的只读发现助手需要 Python 3.10+，只依赖标准库；git 可用时会补充本地仓库元数据：
 
@@ -61,6 +61,10 @@ python scripts/discover_sources.py --root <多个项目的父目录> --scan-chil
 
 例如源码可以支持同一跳板、N 台目标主机的握手操作次数推导；没有延迟基准时，素材就停在这个结论。[示例](references/examples.md) 展示了这种边界，也说明如何处理只有历史档案或 fork 的情况。
 
+## 可选：用 MCP 给模型提供证据
+
+[本地证据 MCP](mcp/README.md) 演示另一种接法：模型先列出脱敏资料，再按白名单编号读取带行号的摘录。Skill 负责约定怎么核实，MCP 负责限制可以取到哪些资料；两者都能单独使用。安装脚本不会安装或启动 MCP。
+
 ## 文件
 
 - [SKILL.md](SKILL.md)：agent 入口与采集流程。
@@ -76,7 +80,7 @@ python scripts/discover_sources.py --root <多个项目的父目录> --scan-chil
 python -m unittest discover -s tests -v
 ```
 
-发现与安装测试使用隔离临时目录，检查读取范围、源项目不被修改、git 状态与 remote 脱敏，以及安装完整性与已有目标不被覆盖。行为验证另用真实请求检查素材是否保留证据和贡献边界；具体记录见 [本次验收](ACCEPTANCE.md)。
+发现与安装测试使用隔离临时目录，检查读取范围、源项目不被修改、git 状态与 remote 脱敏，以及安装完整性与已有目标不被覆盖。行为验证另用真实请求检查素材是否保留证据和贡献边界；具体记录见 [本次验收](ACCEPTANCE.md)。维护者可以用 [对照评测](evals/README.md) 验证：用与不用 Skill 时，结论是否更可追溯、缺证时是否更克制。
 
 ## License
 
